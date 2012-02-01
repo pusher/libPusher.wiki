@@ -63,3 +63,7 @@ Having set up CocoaPods, you should be able to run `build.sh`. The script will d
 * Switch back to the default Ruby using rvm, update it's gem dependencies using Bundler and run the `release:combined` Rake task.
 
 The `release:combined` Rake task will build libraries for the simulator and device and combine them into a single fat library using `lipo`. This is the same process that is used to build and deploy the nightly automated release.
+
+### Running the bundled sample app
+
+To build and run the sample app, you'll need to create a Constants.h file containing your Pusher API key, app ID and secret key; see the sample application app delegate for instructions.
