@@ -38,3 +38,28 @@ $ pod install
 ```
 
 If this is the first time you've used CocoaPods for your project, an Xcode workspace containing your project and the Pods project will have been created. If you open this workspace file in Xcode, you should now be able to build your project - the Pods dependencies (including libPusher) will be compiled into a static library and linked to your own app/target.
+
+## Compiling libPusher from source
+
+If you require a recent version of libPusher, you are advised to use the nightly build, available on the Downloads tab. If you would like to compile libPusher from source yourself, there are a few things you need to know.
+
+First of all, libPusher itself uses CocoaPods to manage it's dependencies. You can view a list of it's dependencies by viewing the contents of the project's Podfile.
+
+In order to install the project dependencies, you will need a working installation of MacRuby (I recommend one of the nightly builds, as I have experienced problems with the last stable release, 0.10). 
+
+The project also contains a `Rakefile` and some Ruby scripts in `Scripts` for running various automated tasks and booting up a dummy authorisation server for testing presence and private channels with the bundled sample app. The `Rakefile` and these scripts rely on various Ruby gems to run and these gems are managed using [Bundler](http://gembundler.com/).  It is recommended that you switch back to Ruby 1.9.x (MRI) to use these scripts. Run `bundle install` to install the necessary gems.
+
+Because you will need to use MacRuby to use CocoaPods, and standard Ruby (1.9.x) to build from the command-line and run the other bundled scripts, it is recommended that you install MacRuby nightly using [RVM](https://rvm.beginrescueend.com/) so you can switch between the two. The bundled build scripts depend on `rvm` to switch between Ruby interpreters.
+
+### Building from Xcode
+
+To build from Xcode, all you need to do is set up the CocoaPods dependencies as explained above, then open `libPusher.xcworkspace`. Make sure the `libPusher` scheme is selected and hit Build.
+
+### Building from the command-line
+
+Having set up CocoaPods, you should be able to run `build.sh`. The script will do the following things:
+
+* Switch to MacRuby using rvm, update it's gem dependencies using Bundler and update the project pods using `pod install`
+* Switch back to the default Ruby using rvm, update it's gem dependencies using Bundler and run the `release:combined` Rake task.
+
+The `release:combined` Rake task will build libraries for the simulator and device and combine them into a single fat library using `lipo`. This is the same process that is used to build and deploy the nightly automated release.
