@@ -2,13 +2,27 @@ There are a number of ways in which you can add libPusher to your project. This 
 
 ## Downloading libPusher
 
-First of all, you need to decide whether or not you want to use the latest version from source or download a pre-compiled static library. Downloading a pre-compiled static library is the quickest way to get up and running, however depending on how you manage your project (e.g. if you use [CocoaPods](https://github.com/CocoaPods/) or git submodules) you may want to use one of the alternative methods below.
+First of all, you need to decide whether or not you want to use the latest version from source or download a pre-compiled static library (iOS) or framework (OSX). Downloading a pre-compiled library is the quickest way to get up and running, however depending on how you manage your project (e.g. if you use [CocoaPods](https://github.com/CocoaPods/) or git submodules) you may want to use one of the alternative methods below.
 
 ## Using a pre-compiled static library
 
 On [the project Downloads page](http://github.com/lukeredpath/libPusher/downloads), you'll find a couple of different packages to download. Most people will want to grab the latest stable release, however there is also an automated nightly build if you want to run a bleeding-edge version.
 
 Contained within each download package are a number of static libraries and a collection of header files. For more information, read the README file contained within the download.
+
+## Adding to your OSX Project
+
+Adding libPusher.framework to your OSX application is fairly straightforward. After dragging the downloaded framework into your project (don't forget to ask Xcode to copy the framework into your project), you'll need to ensure that the framework is linked to your app.
+
+In your target's build settings, under Build Phases, expand "Link Binary With Libraries" and if the framework isn't already there, click the '+' button to add it.
+
+Finally, you need to have Xcode copy the framework into your application bundle when it builds, so the framework can be found at runtime. To do this, still on the Build Phases tab, select "Add Build Phase" > "Add Copy Files".
+
+Drag libPusher.framework from the project explorer into the new Copy Files build phase. Select "Frameworks" from the "Destination" menu and ensure "Copy only when installing" is not checked.
+
+You should now be able to build and run your app.
+
+## Adding to your iOS Project
 
 Most people will want to use the combined fat static library. Simply copy `libPusher-combined.a` and the contents of the `headers` directory into your Xcode project and then:
 
