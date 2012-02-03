@@ -10,7 +10,7 @@ On [the project Downloads page](http://github.com/lukeredpath/libPusher/download
 
 Contained within each download package are a number of static libraries and a collection of header files. For more information, read the README file contained within the download.
 
-## Adding to your OSX Project
+### Adding to your OSX Project
 
 Adding libPusher.framework to your OSX application is fairly straightforward. After dragging the downloaded framework into your project (don't forget to ask Xcode to copy the framework into your project), you'll need to ensure that the framework is linked to your app.
 
@@ -22,7 +22,7 @@ Drag libPusher.framework from the project explorer into the new Copy Files build
 
 You should now be able to build and run your app.
 
-## Adding to your iOS Project
+### Adding to your iOS Project
 
 Most people will want to use the combined fat static library. Simply copy `libPusher-combined.a` and the contents of the `headers` directory into your Xcode project and then:
 
