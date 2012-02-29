@@ -30,9 +30,17 @@ Most people will want to use the combined fat static library. Simply copy `libPu
 
 * Locate the "Other Linker Flags" build setting for your target and add `-all_load`.
 
+### Additional instructions for both platforms
+
+On both iOS and OSX, you will need to link against the following frameworks/libraries:
+
+* libicucore.dylib
+* CFNetwork.framework
+* Security.framework
+
 You should now be able to build your project.
 
-**Important note:** if you are using the pre-compiled static library and you are using the libraries JSONKit or CocoaAsyncSocket in your project already, you will need to remove the implementation files for these libraries from your project as they are already compiled into the libPusher binaries. Leaving these files in your project will result in duplicate symbol errors from the linker. You should however leave the header files in your project in order to use them in your own source files.
+**Important note:** if you are using the pre-compiled static library and you are using the JSONKit library in your project already, you will need to remove the implementation files for these libraries from your project as they are already compiled into the libPusher binaries. Leaving these files in your project will result in duplicate symbol errors from the linker. You should however leave the header files in your project in order to use them in your own source files.
 
 ## Adding libPusher to your project using CocoaPods
 
@@ -42,7 +50,7 @@ Assuming you do not have a `Podfile` in your project root already, go ahead and 
 
 ```ruby
 platform :ios
-dependency 'libPusher', '1.0'
+dependency 'libPusher', '1.2'
 ```
 
 You can now use `pod` to install libPusher:
@@ -59,11 +67,7 @@ If you require a recent version of libPusher, you are advised to use the nightly
 
 First of all, libPusher itself uses CocoaPods to manage it's dependencies. You can view a list of it's dependencies by viewing the contents of the project's Podfile.
 
-In order to install the project dependencies, you will need a working installation of MacRuby (I recommend one of the nightly builds, as I have experienced problems with the last stable release, 0.10). 
-
-The project also contains a `Rakefile` and some Ruby scripts in `Scripts` for running various automated tasks and booting up a dummy authorisation server for testing presence and private channels with the bundled sample app. The `Rakefile` and these scripts rely on various Ruby gems to run and these gems are managed using [Bundler](http://gembundler.com/).  It is recommended that you switch back to Ruby 1.9.x (MRI) to use these scripts. Run `bundle install` to install the necessary gems.
-
-Because you will need to use MacRuby to use CocoaPods, and standard Ruby (1.9.x) to build from the command-line and run the other bundled scripts, it is recommended that you install MacRuby nightly using [RVM](https://rvm.beginrescueend.com/) so you can switch between the two. The bundled build scripts depend on `rvm` to switch between Ruby interpreters.
+The project also contains a `Rakefile` and some Ruby scripts in `Scripts` for running various automated tasks and booting up a dummy authorisation server for testing presence and private channels with the bundled sample app. The `Rakefile` and these scripts rely on various Ruby gems to run and these gems are managed using [Bundler](http://gembundler.com/).  It is recommended that you use Ruby 1.9.x (MRI) to use these scripts. Run `bundle install` to install the necessary gems.
 
 ### Building from Xcode
 
@@ -73,8 +77,9 @@ To build from Xcode, all you need to do is set up the CocoaPods dependencies as 
 
 Having set up CocoaPods, you should be able to run `build.sh`. The script will do the following things:
 
-* Switch to MacRuby using rvm, update it's gem dependencies using Bundler and update the project pods using `pod install`
-* Switch back to the default Ruby using rvm, update it's gem dependencies using Bundler and run the `release:combined` Rake task.
+* Run `bundle install`
+* Update the project Pods by running `pod install`
+* Run the `release:combined` Rake task.
 
 The `release:combined` Rake task will build libraries for the simulator and device and combine them into a single fat library using `lipo`. This is the same process that is used to build and deploy the nightly automated release.
 
