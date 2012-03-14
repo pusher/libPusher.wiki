@@ -37,6 +37,7 @@ On both iOS and OSX, you will need to link against the following frameworks/libr
 * libicucore.dylib
 * CFNetwork.framework
 * Security.framework
+* SystemConfiguration.framework
 
 You should now be able to build your project.
 
