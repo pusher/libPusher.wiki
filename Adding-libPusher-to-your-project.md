@@ -41,7 +41,13 @@ On both iOS and OSX, you will need to link against the following frameworks/libr
 
 You should now be able to build your project.
 
-**Important note:** if you are using the pre-compiled static library and you are using the Reachability or JSONKit library in your project already, you will need to remove the implementation files for these libraries from your project as they are already compiled into the libPusher binaries. Leaving these files in your project will result in duplicate symbol errors from the linker. You should however leave the header files in your project in order to use them in your own source files.
+### Note on JSON parsing
+
+Previously, libPusher used the `JSONKit` library for JSON parsing. As of 1.3, libPusher now uses Apple's native `NSJSONSerialization` API for parsing JSON, which is available on iOS 5.0 or OSX 10.7 and above. If you require support for older platforms, libPusher still has support for JSONKit, but you need to link this to your app separately.
+
+If libPusher cannot detect either `NSJSONSerialization` (e.g. running on iOS 4.0) or `JSONKit` (you haven't linked it to your app), libPusher will fail with an assertion error as it requires a JSON parser to work.
+
+**Important note:** if you are using the pre-compiled static library and you are using the Reachability library in your project already, you will need to remove the implementation files for these libraries from your project as they are already compiled into the libPusher binaries. Leaving these files in your project will result in duplicate symbol errors from the linker. You should however leave the header files in your project in order to use them in your own source files.
 
 ## Adding libPusher to your project using CocoaPods
 
