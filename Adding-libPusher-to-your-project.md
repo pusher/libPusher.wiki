@@ -24,9 +24,9 @@ You should now be able to build and run your app.
 
 ### Adding to your iOS Project
 
-Most people will want to use the combined fat static library. Simply copy `libPusher-combined.a` and the contents of the `headers` directory into your Xcode project and then:
-
 **Note:** as of 18 September 2012, all nightly builds and any future release builds no longer include support for the armv6 architecture, and only include support for armv7 and armv7s (iPhone 5). If you require older device support, you will need to build the project yourself with your toolchain - the latest versions of Xcode and the iOS SDK do not include support for armv6.
+
+Most people will want to use the combined fat static library. Simply copy `libPusher-combined.a` and the contents of the `headers` directory into your Xcode project and then:
 
 * Under the Build Phases tab for your target, expand "Link Binary With Libraries" and if libPusher-combined.a isn't there already, click the + symbol and add it.
 
