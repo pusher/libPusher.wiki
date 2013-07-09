@@ -53,7 +53,7 @@ Assuming you do not have a `Podfile` in your project root already, go ahead and 
 
 ```ruby
 platform :ios
-pod 'libPusher', '1.2'
+pod 'libPusher', '1.4'
 ```
 
 You can now use `pod` to install libPusher:
